@@ -25,7 +25,7 @@
 
 ---
 
-A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill/plugin and Codex plugin that makes agent talk like caveman — cutting **~75% of output tokens** while keeping full technical accuracy. Now with [文言文 mode](#文言文-wenyan-mode), [terse commits](#caveman-commit), [one-line code reviews](#caveman-review), and a [compression tool](#caveman-compress) that cuts **~45% of input tokens** every session.
+A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill/plugin and Codex plugin that makes agent talk like caveman — cutting **~75% of output tokens** while keeping full technical accuracy. Now with [文言文 mode](#文言文-wenyan-mode), [日本語モード](#日本語-nihongo-mode), [terse commits](#caveman-commit), [one-line code reviews](#caveman-review), and a [compression tool](#caveman-compress) that cuts **~45% of input tokens** every session.
 
 Based on the viral observation that caveman-speak dramatically reduces LLM token usage without losing technical substance. So we made it a one-line install.
 
@@ -101,6 +101,15 @@ Based on the viral observation that caveman-speak dramatically reduces LLM token
 
 </td>
 </tr>
+<tr>
+<td colspan="4" align="center">
+
+#### 🇯🇵 日本語 (nihongo-full)
+
+> 「毎レンダで新しいオブジェクト参照。インラインobjをpropに渡すと浅い比較で毎回別扱い→再レンダ。`useMemo`で包め。」
+
+</td>
+</tr>
 </table>
 
 **Same answer. You pick how many word.**
@@ -124,7 +133,7 @@ Based on the viral observation that caveman-speak dramatically reduces LLM token
 
 ### Claude Code (recommended)
 
-Install as a plugin — includes skills + auto-loading hooks (caveman activates every session, mode badge tracks `/caveman ultra` etc.):
+Install as a plugin — includes skills + auto-loading hooks (caveman activates every session, mode badge tracks `/caveman ultra`, `/caveman nihongo`, etc.):
 
 ```bash
 claude plugin marketplace add JuliusBrussee/caveman
@@ -162,8 +171,10 @@ Trigger with:
 - "talk like caveman"
 - "caveman mode"
 - "less tokens please"
+- Japanese: `/caveman nihongo`, `/caveman ja`, `/caveman 日本語`, `/caveman nihongo-lite`, `/caveman nihongo-ultra` (aliases `ja-lite`, `ja-ultra`, `japanese`)
+- "日本語で" / "nihongo mode"
 
-Stop with: "stop caveman" or "normal mode"
+Stop with: "stop caveman" or "normal mode" — or short Japanese: `cavemanやめ`, `nihongoやめ`, `cavemanオフ`, `ストップ caveman`
 
 ### Intensity Levels
 
@@ -183,7 +194,17 @@ Classical Chinese literary compression — same technical accuracy, but in the m
 | **Wenyan-Full** | `/caveman wenyan` | Full 文言文. Maximum classical terseness |
 | **Wenyan-Ultra** | `/caveman wenyan-ultra` | Extreme. Ancient scholar on a budget |
 
-Level stick until you change it or session end.
+### 日本語 (Nihongo) Mode
+
+Full **Japanese** replies with the same compression philosophy as English caveman: drop filler, keep technical precision. Code blocks, paths, commands, and identifiers stay as-is. Three levels from readable prose to headline-style telegraph Japanese.
+
+| Level | Trigger | What it do |
+|-------|---------|------------|
+| **Nihongo-Lite** | `/caveman nihongo-lite` or `/caveman ja-lite` | です・ます or 常体. Full sentences, no throat-clearing |
+| **Nihongo-Full** | `/caveman nihongo`, `/caveman ja`, `/caveman japanese`, `/caveman 日本語` | Default Japanese caveman. 常体, short clauses,体言止め OK |
+| **Nihongo-Ultra** | `/caveman nihongo-ultra` or `/caveman ja-ultra` | Maximum compression. Arrows, abbreviations, minimal particles |
+
+Wenyan and Nihongo level stick until you change it or session end.
 
 ## Caveman Skills
 
